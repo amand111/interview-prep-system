@@ -41,6 +41,8 @@ flowchart LR
 
 4. Open `Interview Prep/Dashboard/Job Board`, look at the two example companies, then add your own
 
+**Already have a vault?** [Add it to your existing vault](docs/1-setup.md#add-it-to-your-existing-vault) without overwriting your files.
+
 ## Guide
 
 1. [Setup](docs/1-setup.md): every step, including the optional ones

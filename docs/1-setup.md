@@ -10,7 +10,7 @@ Your copy will hold salaries, recruiter names and debriefs, so **keep it private
 
 2. Clone your copy.
 
-**Already have a vault?** Copy `vault/Interview Prep` and `vault/templates` into its top level. The dashboards use the path `Interview Prep/…`, so keep that name.
+**Already have an Obsidian vault?** Do [Add it to your existing vault](#add-it-to-your-existing-vault) instead of steps 1 and 2, then continue from step 3.
 
 ## Step 2: Open it in Obsidian
 
@@ -68,6 +68,38 @@ It supports companies that use **Greenhouse** or **Ashby** job boards.
 Install [call-recorder](https://github.com/amand111/call-recorder). To save into this vault, set `INTERVIEW_REC_ROOT` to the full path of `vault/Interview Prep/Recordings`.
 
 **Ask before recording the other person.** In many places it's illegal without their agreement. The default records only your own mic.
+
+## Add it to your existing vault
+
+1. Download this repo (**Code → Download ZIP**) and unzip it, or clone it.
+
+2. In a terminal, go to the downloaded folder and run this with your own vault's path. It adds the new folders and **doesn't overwrite** files you already have:
+
+```bash
+cp -Rn "vault/Interview Prep" vault/templates "/path/to/your vault/"
+```
+
+Don't drag the folders in with Finder if you already have a `templates` folder: choosing "Replace" would delete yours.
+
+3. Keep `Interview Prep` at the **top level** of your vault with that exact name. The dashboards and templates use that path.
+
+4. In Obsidian, check that **Settings → Core plugins → Bases** is on (Obsidian 1.10 or later). Then open `Interview Prep/Dashboard/Job Board`: **Acme AI** should be in Pipeline.
+
+5. **If Templater already uses another folder,** move the `Job Hunt`, `Study` and `Writing Style` folders from `templates` into it.
+
+6. **Optional page style** (full width, spaced lists, orange bold): copy `vault/.obsidian/snippets/wide-page.css` into your vault's `.obsidian/snippets/`, then turn it on in **Settings → Appearance → CSS snippets**. It changes every note in the vault.
+
+7. **Optional, for Claude:** copy `vault/CLAUDE.md` to the top of your vault. If you already have one, paste the sections in.
+
+8. **If your vault is in git,** make sure the repo is private, and add these lines to its `.gitignore`:
+
+```
+Interview Prep/Recordings/Audio/
+Interview Prep/Recordings/Transcripts/
+Interview Prep/Recordings/Screenshots/
+```
+
+Now continue from **Step 3**.
 
 ## If something looks wrong
 
