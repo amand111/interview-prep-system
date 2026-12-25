@@ -1,0 +1,227 @@
+filters:
+  or:
+    - file.inFolder("Interview Prep/Job Hunt/Companies")
+    - file.inFolder("Interview Prep/Job Hunt/People")
+formulas:
+  tier_rank: if(tier == "S+", 0, if(tier == "S", 1, if(tier == "A", 2, if(tier == "A2", 3, if(tier == "B", 4, if(tier == "C", 5, if(tier == "D", 6, 9)))))))
+  stage_rank: if(stage == "Offer", 0, if(stage == "Tech Interviews", 1, if(stage == "Assignment", 2, if(stage == "Technical Screen", 3, if(stage == "HR Screen", 4, if(stage == "Agency", 5, if(stage == "Applied", 6, if(stage == "To apply", 7, 9))))))))
+  days_quiet: if(last_update, (today() - last_update).days, "")
+properties:
+  file.name:
+    displayName: Company
+  note.stage_status:
+    displayName: Status
+  note.next_step:
+    displayName: Next step
+  note.last_update:
+    displayName: Last update
+  note.first_contact:
+    displayName: First contact
+  note.referral_status:
+    displayName: Referral status
+  note.referral_channel:
+    displayName: Channel
+  note.target_role:
+    displayName: Role to target
+  note.job_link:
+    displayName: Job link
+  note.lost_at:
+    displayName: Lost at
+  note.lost_on:
+    displayName: Date
+  note.lost_reason:
+    displayName: Reason / feedback
+  note.comp_mid:
+    displayName: Mid level
+  note.comp_senior:
+    displayName: Senior level
+  note.wlb:
+    displayName: WLB (GD / AB)
+  note.floor:
+    displayName: Clears the floor?
+  formula.days_quiet:
+    displayName: Days quiet
+  note.source:
+    displayName: Source
+  note.via:
+    displayName: Via
+  note.tier:
+    displayName: Tier
+  note.stage:
+    displayName: Stage
+  note.role:
+    displayName: Role
+  note.due:
+    displayName: Due
+  note.comp:
+    displayName: Comp
+  note.referrer:
+    displayName: Referrer
+  note.layoffs:
+    displayName: Layoffs
+  note.lesson:
+    displayName: Lesson
+  note.companies:
+    displayName: Companies
+  note.tags:
+    displayName: Tags
+views:
+  - type: table
+    name: Next 7 days
+    filters:
+      and:
+        - type == "company"
+        - due >= today()
+        - due <= today() + "7d"
+    order:
+      - due
+      - file.name
+      - stage
+      - next_step
+    sort:
+      - property: due
+        direction: ASC
+  - type: table
+    name: Pipeline
+    filters:
+      and:
+        - type == "company"
+        - stage != "Applied"
+        - stage != "Target"
+        - stage != "Rejected"
+        - stage != "Withdrawn"
+        - stage != "On hold"
+    order:
+      - file.name
+      - tier
+      - stage
+      - stage_status
+      - role
+      - next_step
+      - due
+      - last_update
+      - formula.days_quiet
+      - source
+      - via
+      - comp
+    sort:
+      - property: last_update
+        direction: ASC
+      - property: stage_status
+        direction: ASC
+      - property: next_step
+        direction: DESC
+      - property: formula.days_quiet
+        direction: DESC
+      - property: formula.tier_rank
+        direction: ASC
+      - property: formula.stage_rank
+        direction: ASC
+    columnSize:
+      note.role: 455
+  - type: table
+    name: Applied, waiting for contact
+    filters:
+      and:
+        - type == "company"
+        - stage == "Applied"
+    order:
+      - file.name
+      - tier
+      - role
+      - source
+      - via
+      - first_contact
+      - last_update
+      - formula.days_quiet
+      - next_step
+    sort:
+      - property: formula.days_quiet
+        direction: DESC
+  - type: table
+    name: Referrals
+    filters:
+      and:
+        - type == "company"
+        - or:
+            - tier == "S+"
+            - tier == "S"
+            - tier == "A"
+    order:
+      - file.name
+      - tier
+      - referrer
+      - referral_channel
+      - referral_status
+      - target_role
+      - job_link
+      - stage
+    sort:
+      - property: formula.tier_rank
+        direction: ASC
+  - type: table
+    name: Comp
+    filters:
+      and:
+        - type == "company"
+        - comp_mid || comp_senior
+    order:
+      - file.name
+      - tier
+      - comp_mid
+      - comp_senior
+      - wlb
+      - layoffs
+      - floor
+    sort:
+      - property: formula.tier_rank
+        direction: ASC
+  - type: table
+    name: Contacts
+    filters:
+      and:
+        - type == "person"
+    order:
+      - file.name
+      - companies
+      - role
+      - tags
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Lost
+    filters:
+      or:
+        - stage == "Rejected"
+        - stage == "Withdrawn"
+        - lost_on
+    groupBy:
+      property: lost_at
+      direction: ASC
+    order:
+      - file.name
+      - role
+      - stage
+      - lost_at
+      - lost_on
+      - lost_reason
+      - lesson
+    sort:
+      - property: lost_at
+        direction: DESC
+      - property: lost_on
+        direction: DESC
+  - type: cards
+    name: All companies
+    filters:
+      and:
+        - type == "company"
+    order:
+      - file.name
+      - tier
+      - stage
+      - role
+    sort:
+      - property: formula.tier_rank
+        direction: ASC

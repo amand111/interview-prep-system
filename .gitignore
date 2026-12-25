@@ -1,0 +1,11 @@
+.DS_Store
+vault/.trash/
+vault/.obsidian/*
+!vault/.obsidian/app.json
+!vault/.obsidian/appearance.json
+!vault/.obsidian/snippets/
+vault/Interview Prep/Recordings/Audio/
+vault/Interview Prep/Recordings/Transcripts/
+vault/Interview Prep/Recordings/Screenshots/
+vault/Interview Prep/Job Hunt/Watchlist/.seen.json
+__pycache__/

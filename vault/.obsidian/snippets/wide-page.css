@@ -1,0 +1,63 @@
+/* Default page style for every note (no frontmatter needed):
+   1. full-width pages
+   2. spaced lists: a gap between bullets so long lists don't read as one block */
+
+/* 1. Full width, in reading view and live preview */
+body {
+  --file-line-width: 100%;
+}
+.markdown-preview-sizer,
+.cm-sizer,
+.cm-contentContainer {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+.markdown-rendered table,
+.cm-table-widget table {
+  width: 100%;
+}
+.markdown-rendered td,
+.markdown-rendered th {
+  font-size: 0.9em;
+}
+
+/* 2. Spaced lists, reading view */
+.markdown-rendered li {
+  margin-bottom: 0.54em;
+  line-height: 1.6;
+}
+.markdown-rendered li > p {          /* items already separated by blank lines: don't double the gap */
+  margin: 0;
+}
+.markdown-rendered li > ul,
+.markdown-rendered li > ol {         /* gap before the first sub-bullet */
+  margin-top: 0.39em;
+}
+
+/* 2. Spaced lists, live preview / editing */
+.markdown-source-view.mod-cm6 .HyperMD-list-line {
+  padding-top: 0.27em;
+  padding-bottom: 0.27em;
+  line-height: 1.6;
+}
+
+/* 3. Coloured bold: keywords stand out so the eye can jump between them */
+.theme-dark strong,
+.theme-dark .cm-strong {
+  color: #f2a65a;            /* soft orange on dark */
+}
+.theme-light strong,
+.theme-light .cm-strong {
+  color: #b4530a;            /* darker orange on light */
+}
+h1 strong, h2 strong, h3 strong, h4 strong,
+.cm-header .cm-strong {
+  color: inherit;            /* headings keep their own colour */
+}
+
+/* 4. Folded "Full answer / Details" boxes: quiet, so the points stay in front */
+.callout[data-callout="quote"],
+.callout[data-callout="note"] {
+  --callout-padding: 6px 14px;
+  opacity: 0.92;
+}
